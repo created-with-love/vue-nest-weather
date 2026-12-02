@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/created-with-love/vue-nest-weather/actions/workflows/ci.yml/badge.svg)](https://github.com/created-with-love/vue-nest-weather/actions/workflows/ci.yml)
 
+**Live demo: https://vue-nest-weather.vercel.app**
+
 Search any city and get current conditions, a 24-hour chart, a 7-day forecast and air quality. Signed-in users keep favorite cities, recent searches and °C/°F preference in their profile.
 
 Weather data comes from [Open-Meteo](https://open-meteo.com) — free, no API key. The NestJS backend proxies and caches it, so the browser never talks to the provider directly.
