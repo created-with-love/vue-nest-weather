@@ -1,0 +1,14 @@
+{
+  "name": "vue-nest-weather",
+  "private": true,
+  "description": "Weather app: Vue 3 + Vite frontend, NestJS + PostgreSQL backend, data from Open-Meteo",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter api test:e2e"
+  },
+  "engines": { "node": ">=22.18" },
+  "packageManager": "pnpm@12.21.0"
+}

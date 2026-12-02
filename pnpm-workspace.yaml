@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+allowBuilds:
+  esbuild: true
+  prisma: true
+  "@prisma/engines": true
+  unrs-resolver: true
+  "@nestjs/core": true
