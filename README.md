@@ -47,6 +47,18 @@ Open http://localhost:5173. In development Vite proxies `/api` to the NestJS ser
 | `pnpm build` | Production build of both apps |
 | `pnpm --filter web type-check` | `vue-tsc` type check |
 
+## Deployment
+
+Everything runs on free tiers:
+
+| Piece | Host | Notes |
+|---|---|---|
+| Frontend | Vercel (Hobby) | Root directory `apps/web`; [`vercel.json`](apps/web/vercel.json) rewrites `/api/*` to the API (same-origin cookies), SPA fallback, CSP and security headers |
+| API | Render (free) | Blueprint in [`render.yaml`](render.yaml); migrations run during the build |
+| Database | Neon (free) | Frankfurt region, next to Render; use the **direct** (non-pooled) connection string |
+
+The free Render instance sleeps when idle, so the first request after a pause can take up to a minute. The UI shows a "waking up the server" notice for any request slower than 4 seconds.
+
 ## API
 
 All routes are under `/api`.

@@ -1,0 +1,24 @@
+# Render Blueprint для NestJS API (безкоштовний web service).
+# New → Blueprint → цей репозиторій. DATABASE_URL і WEB_ORIGIN задаються в дашборді.
+services:
+  - type: web
+    name: skyline-weather-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Міграції — під час білду, щоб новий код ніколи не стартував на старій схемі.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter api build && pnpm --filter api db:deploy
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Neon connection string (direct, не pooled)
+      # Запит іде браузер → Vercel → проксі Render → API; IP клієнта — найлівіший у X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "true"
+      - key: WEB_ORIGIN
+        sync: false # https://<проєкт>.vercel.app

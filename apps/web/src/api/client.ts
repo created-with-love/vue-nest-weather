@@ -1,3 +1,5 @@
+import { ref } from 'vue'
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -7,6 +9,13 @@ export class ApiError extends Error {
     this.name = 'ApiError'
   }
 }
+
+/**
+ * Кількість запитів, що висять довше за SLOW_MS. Безкоштовний Render «засинає»,
+ * і перший запит після паузи триває до хвилини — UI показує, що сервер прокидається.
+ */
+export const slowRequests = ref(0)
+const SLOW_MS = 4_000
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
@@ -19,6 +28,12 @@ export async function api<T>(
   path: string,
   { method = 'GET', body, signal }: RequestOptions = {},
 ): Promise<T> {
+  let slow = false
+  const timer = setTimeout(() => {
+    slow = true
+    slowRequests.value++
+  }, SLOW_MS)
+
   let res: Response
   try {
     res = await fetch(`/api${path}`, {
@@ -31,6 +46,9 @@ export async function api<T>(
   } catch (err) {
     if ((err as Error).name === 'AbortError') throw err
     throw new ApiError(0, 'Network error — check your connection')
+  } finally {
+    clearTimeout(timer)
+    if (slow) slowRequests.value--
   }
 
   if (res.status === 204) return undefined as T
