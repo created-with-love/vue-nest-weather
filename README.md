@@ -8,6 +8,18 @@ Search any city and get current conditions, a 24-hour chart, a 7-day forecast an
 
 Weather data comes from [Open-Meteo](https://open-meteo.com) — free, no API key. The NestJS backend proxies and caches it, so the browser never talks to the provider directly.
 
+## Screenshots
+
+![City page on desktop: current weather, 24-hour chart, 7-day forecast, air quality and details](docs/screenshots/desktop-city.png)
+
+![City search with autocomplete](docs/screenshots/desktop-search.png)
+
+<p align="center">
+  <img src="docs/screenshots/mobile-city-dark.png" width="280" alt="City page on a phone, dark theme">
+  &nbsp;
+  <img src="docs/screenshots/mobile-forecast-dark.png" width="280" alt="7-day forecast and air quality on a phone, dark theme">
+</p>
+
 ## Stack
 
 | | |
@@ -78,7 +90,7 @@ All routes are under `/api`.
 | GET / POST / DELETE | `/recent` | ✓ | Recently viewed cities (last 8) |
 | GET | `/health`, `/health/db` | — | Liveness / DB check |
 
-Architecture notes (in Ukrainian): [ARCHITECTURE.md](ARCHITECTURE.md).
+Architecture overview (in Ukrainian): [ARCHITECTURE.md](ARCHITECTURE.md) — technologies and why they were chosen, request flow, entry points.
 
 ## Attribution
 
